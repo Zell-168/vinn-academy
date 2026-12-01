@@ -24,6 +24,18 @@ export interface ScheduleDayConfig {
   timeSlot: string;
 }
 
+export interface CoachingModuleConfig {
+  id: string;
+  number: string;
+  durationMinutes: number;
+}
+
+export interface AgendaSlotConfig {
+  id: string;
+  time: string;
+  isBreak?: boolean;
+}
+
 export interface BonusConfig {
   id: string;
   imageUrl?: string;
@@ -144,6 +156,27 @@ export const EVENT_CONFIG = {
       timeSlot: '[[09:00–17:00]]',
     },
   ] as ScheduleDayConfig[],
+  coachingModules: [
+    { id: 'mod1', number: '01', durationMinutes: 60 },
+    { id: 'mod2', number: '02', durationMinutes: 75 },
+    { id: 'mod3', number: '03', durationMinutes: 60 },
+    { id: 'mod4', number: '04', durationMinutes: 45 },
+    { id: 'mod5', number: '05', durationMinutes: 60 },
+    { id: 'mod6', number: '06', durationMinutes: 30 },
+    { id: 'mod7', number: '07', durationMinutes: 30 },
+  ] as CoachingModuleConfig[],
+  agendaSlots: [
+    { id: 'slot1', time: '09:00–09:30' },
+    { id: 'slot2', time: '09:30–10:30' },
+    { id: 'slot3', time: '10:30–11:30' },
+    { id: 'slot4', time: '11:30–12:00' },
+    { id: 'slot5', time: '12:00–01:00', isBreak: true },
+    { id: 'slot6', time: '01:00–02:00' },
+    { id: 'slot7', time: '02:00–03:00' },
+    { id: 'slot8', time: '03:00–04:00' },
+    { id: 'slot9', time: '04:00–04:30' },
+    { id: 'slot10', time: '04:30–05:00' },
+  ] as AgendaSlotConfig[],
   bonuses: [
     {
       id: 'bonus1',

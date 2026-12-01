@@ -13,11 +13,10 @@ interface ScheduleProps {
 
 export const Schedule: React.FC<ScheduleProps> = ({
   t,
-  lang,
   onReserveClick,
   isSoldOut,
 }) => {
-  const days = EVENT_CONFIG.scheduleDays;
+  const slots = EVENT_CONFIG.agendaSlots;
 
   return (
     <section id="schedule" className="border-t border-white/10 bg-[#0A0A0A] py-16 sm:py-24">
@@ -32,80 +31,87 @@ export const Schedule: React.FC<ScheduleProps> = ({
           >
             {t.schedule.heading}
           </h2>
+          <p className="mt-4 max-w-3xl text-base text-[#FFFFFF]/80 sm:text-lg">
+            {t.schedule.subtitle}
+          </p>
         </Reveal>
 
-        {/* Vertical Timeline */}
-        <div className="relative mt-12 space-y-8 pl-6 sm:pl-10">
-          {/* Connecting red line */}
-          <div
-            className="absolute bottom-4 left-[11px] top-4 w-[2px] bg-[#E10600] sm:left-[15px]"
-            aria-hidden="true"
-          />
+        {/* Desktop & Tablet Timed Agenda Table */}
+        <Reveal delay={0.05}>
+          <div className="glass-card mt-10 hidden overflow-hidden md:block">
+            <table className="w-full border-collapse text-left">
+              <thead>
+                <tr className="border-b border-white/15 bg-[#0A0A0A]">
+                  <th className="w-40 px-6 py-4 text-xs font-bold tracking-wider text-[#FFFFFF]">
+                    {t.schedule.timeColumnLabel}
+                  </th>
+                  <th className="px-6 py-4 text-xs font-bold tracking-wider text-[#FFFFFF]">
+                    {t.schedule.moduleColumnLabel}
+                  </th>
+                  <th className="px-6 py-4 text-xs font-bold tracking-wider text-[#FFFFFF]">
+                    {t.schedule.activityColumnLabel}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {slots.map((slot) => {
+                  const copy = t.schedule.agenda[slot.id];
+                  if (!copy) return null;
 
-          {days.map((day, idx) => {
-            const copy = t.schedule.days[day.id];
+                  return (
+                    <tr
+                      key={slot.id}
+                      className={`border-b border-white/10 last:border-b-0 ${
+                        slot.isBreak ? 'bg-white/[0.03]' : ''
+                      }`}
+                    >
+                      <td className="bg-[#E10600] px-6 py-4 align-middle text-sm font-bold text-[#FFFFFF] tabular-nums">
+                        {slot.time}
+                      </td>
+                      <td className="px-6 py-4 align-middle text-sm font-bold text-[#FFFFFF] sm:text-base">
+                        {copy.module}
+                      </td>
+                      <td className="px-6 py-4 align-middle text-sm text-[#FFFFFF]/85 sm:text-base">
+                        {copy.activity}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
+
+        {/* Mobile Timed Agenda Cards */}
+        <div className="mt-8 space-y-3 md:hidden">
+          {slots.map((slot, idx) => {
+            const copy = t.schedule.agenda[slot.id];
             if (!copy) return null;
 
-            const dayHeading =
-              lang === 'zh'
-                ? `${t.schedule.dayPrefix} ${idx + 1} 天`
-                : `${t.schedule.dayPrefix} ${idx + 1}`;
-
             return (
-              <Reveal key={day.id} delay={idx * 0.06}>
-                <div className="relative">
-                  {/* Timeline node */}
-                  <span
-                    className="absolute -left-[22px] top-8 flex h-5 w-5 items-center justify-center rounded-full border-2 border-[#E10600] bg-[#0A0A0A] sm:-left-[34px] sm:h-6 sm:w-6"
-                    aria-hidden="true"
-                  >
-                    <span className="h-2 w-2 rounded-full bg-[#E10600]" />
-                  </span>
-
-                  <article className="glass-card p-6 sm:p-8">
-                    <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-                      <div className="flex items-start gap-5">
-                        <span className="tabular-nums text-4xl font-bold leading-none text-[#E10600] sm:text-6xl">
-                          {day.dayNumber}
-                        </span>
-                        <div>
-                          <div className="flex flex-wrap items-center gap-3 text-xs font-bold tracking-wider text-[#8A8A8A]">
-                            <span>{dayHeading}</span>
-                            <span aria-hidden="true">·</span>
-                            <span className="text-[#FFFFFF]">{copy.theme}</span>
-                          </div>
-                          <h3 className="mt-1.5 text-xl font-bold text-[#FFFFFF] sm:text-2xl">
-                            {copy.title}
-                          </h3>
-                        </div>
-                      </div>
-
-                      <div className="inline-flex shrink-0 items-center gap-2 self-start rounded-lg border border-[#2A2A2A] bg-[#1A1A1A] px-3 py-1.5 text-xs font-medium text-[#FFFFFF]">
-                        <Clock className="h-3.5 w-3.5 text-[#E10600]" />
-                        <span className="tabular-nums">{day.timeSlot}</span>
-                      </div>
-                    </div>
-
-                    <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-sm text-[#FFFFFF]/85 sm:text-base">
-                      {copy.bullets.map((bullet) => (
-                        <li key={bullet} className="flex items-start gap-3">
-                          <span
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E10600]"
-                            aria-hidden="true"
-                          />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                </div>
+              <Reveal key={slot.id} delay={idx * 0.02}>
+                <article className="glass-card overflow-hidden">
+                  <div className="flex items-center gap-2 bg-[#E10600] px-4 py-2 text-xs font-bold text-[#FFFFFF] tabular-nums">
+                    <Clock className="h-3.5 w-3.5 shrink-0" />
+                    <span>{slot.time}</span>
+                  </div>
+                  <div className="p-4">
+                    <h3 className="text-base font-bold text-[#FFFFFF]">{copy.module}</h3>
+                    <p className="mt-1.5 text-sm text-[#FFFFFF]/80">
+                      <span className="font-bold text-[#8A8A8A]">
+                        {t.schedule.activityColumnLabel}:{' '}
+                      </span>
+                      {copy.activity}
+                    </p>
+                  </div>
+                </article>
               </Reveal>
             );
           })}
         </div>
 
         <Reveal delay={0.15}>
-          <div className="mt-10 pl-6 sm:pl-10">
+          <div className="mt-10">
             <button
               type="button"
               onClick={onReserveClick}

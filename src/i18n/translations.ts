@@ -90,18 +90,46 @@ export interface TranslationDictionary {
       learnToOperate: { title: string; description: string };
       followersToFranchise: { title: string; description: string };
     };
+    modulesEyebrow: string;
+    modulesHeading: string;
+    modulesSubtitle: string;
+    durationUnit: string;
+    coreLessonsLabel: string;
+    activityLabel: string;
+    deliverableLabel: string;
+    modules: Record<
+      string,
+      {
+        title: string;
+        coreLessons: string;
+        activity: string;
+        deliverable: string;
+        note?: string;
+      }
+    >;
   };
   schedule: {
     eyebrow: string;
     heading: string;
+    subtitle: string;
     dayPrefix: string;
     ctaBook: string;
+    timeColumnLabel: string;
+    moduleColumnLabel: string;
+    activityColumnLabel: string;
     days: Record<
       string,
       {
         theme: string;
         title: string;
         bullets: string[];
+      }
+    >;
+    agenda: Record<
+      string,
+      {
+        module: string;
+        activity: string;
       }
     >;
   };
@@ -379,12 +407,84 @@ export const translations: Record<Lang, TranslationDictionary> = {
             'How an audience becomes franchise demand, and what comes next.',
         },
       },
+      modulesEyebrow: 'Updated Training Curriculum',
+      modulesHeading: '7 Practical Coaching Modules',
+      modulesSubtitle:
+        'Each module pairs real VinMart operating lessons with hands-on exercises and a concrete worksheet you take home.',
+      durationUnit: 'min',
+      coreLessonsLabel: 'Core Lessons',
+      activityLabel: 'Practical Activity',
+      deliverableLabel: 'Deliverable',
+      modules: {
+        mod1: {
+          title: 'Is the Mart Business Right for You?',
+          coreLessons:
+            'Retail business realities, different mart models, customer demand, working capital, time commitment, and common beginner mistakes.',
+          activity:
+            'Complete a Mart Readiness Scorecard covering capital, location, customer knowledge, operating ability, and risk tolerance.',
+          deliverable: 'A clear list of personal strengths and business-readiness gaps.',
+        },
+        mod2: {
+          title: 'How Much Does a Mart Really Cost?',
+          coreLessons:
+            'Rent and deposits, renovation, shelving, refrigeration, POS systems, inventory, staffing, utilities, contingency funds, gross margin, and break-even.',
+          activity:
+            'Build a startup budget from an illustrative startup scenario while the coach challenges overlooked costs.',
+          deliverable: 'Startup budget and break-even worksheet.',
+          note: 'Figures are validated using actual VinMart operating experience rather than generic estimates.',
+        },
+        mod3: {
+          title: 'Location Can Make or Break Your Mart',
+          coreLessons:
+            'Residential density, pedestrian flow, parking, competitors, customer spending, accessibility, visibility, and rental affordability.',
+          activity:
+            'Compare and score two candidate store locations, defend your decision, and weigh the trade-offs.',
+          deliverable: 'A location evaluation scorecard and a shortlist of site-verification tasks.',
+        },
+        mod4: {
+          title: 'Products, Suppliers and Inventory',
+          coreLessons:
+            'Essential product categories, supplier reliability, purchasing costs, inventory turnover, expiry management, shrinkage, and reorder decisions.',
+          activity:
+            'Practical merchandising simulation with a purchasing budget and product catalog to decide what to stock first.',
+          deliverable: 'Starter assortment and supplier-comparison worksheet.',
+        },
+        mod5: {
+          title: 'Live Mart Business Hot Seats',
+          coreLessons: 'Real business decisions drawn directly from participant cases.',
+          activity:
+            'Three selected participants receive 20 minutes of live coaching each while the room documents lessons for their own plan.',
+          deliverable: 'Individual action commitments and a shared list of lessons.',
+        },
+        mod6: {
+          title: 'Independent Mart vs Franchise',
+          coreLessons:
+            'Ownership, startup costs, operating freedom, supplier arrangements, brand support, ongoing fees, contractual obligations, and risks.',
+          activity:
+            'Side-by-side decision analysis comparing both models against your own capital, skills, and preferences.',
+          deliverable: 'A decision matrix highlighting the key questions you still need answered.',
+          note: 'Verified VinMart franchise terms are clearly separated from educational examples.',
+        },
+        mod7: {
+          title: 'Your First 30-Day Mart Action Plan',
+          coreLessons:
+            'Prioritization, research, due diligence, and disciplined business decision-making.',
+          activity:
+            'Write your next five actions, assign deadlines, and identify the support you need.',
+          deliverable: 'A practical 30-day preparation roadmap.',
+        },
+      },
     },
     schedule: {
-      eyebrow: 'Multi-Day Agenda',
+      eyebrow: 'Full-Day Schedule · 09:00–17:00',
       heading: 'How the Masterclass Runs',
+      subtitle:
+        'A structured full-day program combining Vinn’s real operating journey with hands-on calculators, exercises, and live hot-seat coaching.',
       dayPrefix: 'Day',
       ctaBook: 'Book My Seat',
+      timeColumnLabel: 'Time',
+      moduleColumnLabel: 'Training Module',
+      activityColumnLabel: 'Practical Activity',
       days: {
         day1: {
           theme: 'FOLLOWERS',
@@ -412,6 +512,48 @@ export const translations: Record<Lang, TranslationDictionary> = {
             'How public storytelling creates inbound franchise partner demand.',
             'Mapping your concrete 30-day execution plan after leaving the room.',
           ],
+        },
+      },
+      agenda: {
+        slot1: {
+          module: 'Her business journey and lessons learned',
+          activity: 'Participants identify their goals',
+        },
+        slot2: {
+          module: 'How much money does opening a mart require?',
+          activity: 'Startup cost calculator',
+        },
+        slot3: {
+          module: 'Location selection and customer demand',
+          activity: 'Location evaluation exercise',
+        },
+        slot4: {
+          module: 'Product selection and wholesale sourcing',
+          activity: 'Starter inventory plan',
+        },
+        slot5: {
+          module: 'Lunch',
+          activity: 'Networking',
+        },
+        slot6: {
+          module: 'Mart profit, cash flow and inventory management',
+          activity: 'Calculate gross margin and break-even sales',
+        },
+        slot7: {
+          module: 'Real mart business case study',
+          activity: "Analyze a store's financial and operating decisions",
+        },
+        slot8: {
+          module: 'Live coaching hot seats',
+          activity: 'Selected participants receive direct feedback',
+        },
+        slot9: {
+          module: 'Independent mart vs franchise',
+          activity: 'Compare costs, control, obligations and support',
+        },
+        slot10: {
+          module: 'Personal action plan and Q&A',
+          activity: 'Build a 30-day preparation plan',
         },
       },
     },
@@ -458,7 +600,7 @@ export const translations: Record<Lang, TranslationDictionary> = {
           'Full masterclass access',
           'Vinn Formula workbook / handout',
           'Certificate of completion',
-          '[[EXTRA_INCLUDES]]',
+          'Mart Readiness Scorecard, Startup Budget & Break-Even Worksheet, Location & Supplier Templates, and 30-Day Preparation Roadmap',
         ],
         ctaPrefix: 'Reserve Entry Seat',
       },
@@ -816,12 +958,84 @@ export const translations: Record<Lang, TranslationDictionary> = {
             'របៀបដែលអ្នកតាមដានក្លាយជាតម្រូវការហ្វ្រង់ឆាយ និងជំហានបន្ទាប់ដែលត្រូវដើរ។', // REVIEW
         },
       },
+      modulesEyebrow: 'កម្មវិធីបណ្តុះបណ្តាលថ្មី', // REVIEW
+      modulesHeading: 'មេរៀនបង្វឹកជាក់ស្តែងទាំង ៧ ម៉ូឌុល', // REVIEW
+      modulesSubtitle:
+        'ម៉ូឌុលនីមួយៗរួមបញ្ចូលបទពិសោធន៍ប្រតិបត្តិការជាក់ស្តែងរបស់ VinMart ជាមួយលំហាត់អនុវត្តផ្ទាល់ និងតារាងការងារសម្រាប់យកទៅប្រើ។', // REVIEW
+      durationUnit: 'នាទី', // REVIEW
+      coreLessonsLabel: 'មេរៀនស្នូល', // REVIEW
+      activityLabel: 'សកម្មភាពអនុវត្ត', // REVIEW
+      deliverableLabel: 'លទ្ធផលទទួលបាន', // REVIEW
+      modules: {
+        mod1: {
+          title: 'តើអាជីវកម្មម៉ាតស័ក្តិសមនឹងអ្នកឬទេ?', // REVIEW
+          coreLessons:
+            'ភាពពិតនៃអាជីវកម្មលក់រាយ គំរូម៉ាតផ្សេងៗ តម្រូវការអតិថិជន ដើមទុនបង្វិល ការលះបង់ពេលវេលា និងកំហុសទូទៅរបស់អ្នកចាប់ផ្តើម។', // REVIEW
+          activity:
+            'បំពេញតារាង Mart Readiness Scorecard គ្របដណ្តប់លើដើមទុន ទីតាំង ការយល់ដឹងពីអតិថិជន សមត្ថភាពប្រតិបត្តិការ និងកម្រិតទទួលហានិភ័យ។', // REVIEW
+          deliverable: 'បញ្ជីច្បាស់លាស់នៃចំណុចខ្លាំងផ្ទាល់ខ្លួន និងចំណុចខ្វះខាតមុនចាប់ផ្តើម។', // REVIEW
+        },
+        mod2: {
+          title: 'តើការបើកម៉ាតត្រូវការចំណាយពិតប្រាកដប៉ុន្មាន?', // REVIEW
+          coreLessons:
+            'ថ្លៃជួល និងប្រាក់កក់ ការកែលម្អហាង ធ្នើរតាំងទំនិញ ទូរត្រជាក់ ប្រព័ន្ធ POS ស្តុកទំនិញ បុគ្គលិក ទឹកភ្លើង ថវិកាបម្រុង ប្រាក់ចំណេញដុល និងចំណុចរួចដើម។', // REVIEW
+          activity:
+            'សាងសង់ថវិកាចាប់ផ្តើមពីសេណារីយ៉ូឧទាហរណ៍ ដោយគ្រូបង្វឹកជួយពិនិត្យចំណាយដែលអ្នកអាចភ្លេច។', // REVIEW
+          deliverable: 'តារាងថវិកាចាប់ផ្តើម និងសៀវភៅគណនាចំណុចរួចដើម។', // REVIEW
+          note: 'តួលេខត្រូវបានផ្ទៀងផ្ទាត់ដោយប្រើបទពិសោធន៍ប្រតិបត្តិការពិតរបស់ VinMart មិនមែនជាការប៉ាន់ស្មានទូទៅទេ។', // REVIEW
+        },
+        mod3: {
+          title: 'ទីតាំងអាចកំណត់ភាពជោគជ័យ ឬបរាជ័យនៃម៉ាតរបស់អ្នក', // REVIEW
+          coreLessons:
+            'ដង់ស៊ីតេលំនៅឋាន ចរាចរណ៍អ្នកថ្មើរជើង ចំណតរថយន្ត គូប្រជែង ការចំណាយរបស់អតិថិជន ភាពងាយស្រួលចូល ភាពមើលឃើញ និងតម្លៃជួលសមរម្យ។', // REVIEW
+          activity:
+            'ប្រៀបធៀប និងដាក់ពិន្ទុទីតាំងហាងគំរូពីរកន្លែង ការពារការសម្រេចចិត្តរបស់អ្នក និងពិភាក្សាពីគុណសម្បត្តិ-គុណវិបត្តិ។', // REVIEW
+          deliverable: 'តារាងវាយតម្លៃទីតាំង និងបញ្ជីកិច្ចការត្រួតពិនិត្យទីតាំងផ្ទាល់។', // REVIEW
+        },
+        mod4: {
+          title: 'ផលិតផល អ្នកផ្គត់ផ្គង់ និងស្តុកទំនិញ', // REVIEW
+          coreLessons:
+            'ប្រភេទទំនិញសំខាន់ៗ ភាពជឿជាក់របស់អ្នកផ្គត់ផ្គង់ ថ្លៃទិញចូល ល្បឿនបង្វិលស្តុក ការគ្រប់គ្រងថ្ងៃផុតកំណត់ ការបាត់បង់ស្តុក និងការបញ្ជាទិញបន្ថែម។', // REVIEW
+          activity:
+            'លំហាត់ជ្រើសរើសទំនិញជាក់ស្តែងជាមួយថវិកាទិញចូល និងបញ្ជីផលិតផល ដើម្បីសម្រេចថាត្រូវទិញអ្វីមុនគេ។', // REVIEW
+          deliverable: 'តារាងជម្រើសទំនិញចាប់ផ្តើម និងការប្រៀបធៀបអ្នកផ្គត់ផ្គង់។', // REVIEW
+        },
+        mod5: {
+          title: 'Live Mart Business Hot Seats (ពិភាក្សាករណីពិតផ្ទាល់)', // REVIEW
+          coreLessons: 'ការសម្រេចចិត្តអាជីវកម្មពិតប្រាកដពីករណីរបស់សិក្ខាកាម។', // REVIEW
+          activity:
+            'សិក្ខាកាម ៣ នាក់ទទួលការប្រឹក្សាផ្ទាល់ ២០ នាទីម្នាក់ ខណៈអ្នកចូលរួមផ្សេងទៀតកត់ត្រាមេរៀនសម្រាប់ផែនការខ្លួនឯង។', // REVIEW
+          deliverable: 'ការប្តេជ្ញាចិត្តសកម្មភាពផ្ទាល់ខ្លួន និងបញ្ជីមេរៀនរួម។', // REVIEW
+        },
+        mod6: {
+          title: 'ម៉ាតឯករាជ្យ ទល់នឹង ហ្វ្រង់ឆាយ', // REVIEW
+          coreLessons:
+            'កម្មសិទ្ធិ ថ្លៃដើមចាប់ផ្តើម សេរីភាពប្រតិបត្តិការ ការរៀបចំអ្នកផ្គត់ផ្គង់ ការគាំទ្រម៉ាកយីហោ ថ្លៃសេវាប្រចាំខែ កាតព្វកិច្ចកិច្ចសន្យា និងហានិភ័យ។', // REVIEW
+          activity:
+            'វិភាគប្រៀបធៀបគំរូទាំងពីរទល់នឹងដើមទុន ជំនាញ និងចំណូលចិត្តផ្ទាល់ខ្លួនរបស់អ្នក។', // REVIEW
+          deliverable: 'តារាងសម្រេចចិត្តដែលបង្ហាញពីសំណួរសំខាន់ៗដែលអ្នកត្រូវស្វែងរកចម្លើយបន្ថែម។', // REVIEW
+          note: 'លក្ខខណ្ឌហ្វ្រង់ឆាយផ្លូវការរបស់ VinMart ត្រូវបានបំបែកច្បាស់លាស់ពីឧទាហរណ៍បង្រៀន។', // REVIEW
+        },
+        mod7: {
+          title: 'ផែនការសកម្មភាពម៉ាត ៣០ ថ្ងៃដំបូងរបស់អ្នក', // REVIEW
+          coreLessons:
+            'ការកំណត់អាទិភាព ការស្រាវជ្រាវ ការត្រួតពិនិត្យគ្រប់ជ្រុងជ្រោយ និងការសម្រេចចិត្តអាជីវកម្ម។', // REVIEW
+          activity:
+            'សរសេរសកម្មភាព ៥ បន្ទាប់របស់អ្នក កំណត់កាលបរិច្ឆេទបញ្ចប់ និងកំណត់ជំនួយដែលត្រូវការ។', // REVIEW
+          deliverable: 'ផែនទីបង្ហាញផ្លូវរៀបចំ ៣០ ថ្ងៃជាក់ស្តែង។', // REVIEW
+        },
+      },
     },
     schedule: {
-      eyebrow: 'កម្មវិធីសិក្សាច្រើនថ្ងៃ', // REVIEW
+      eyebrow: 'កាលវិភាគពេញមួយថ្ងៃ · 09:00–17:00', // REVIEW
       heading: 'របៀបដែល Masterclass ដំណើរការ', // REVIEW
+      subtitle:
+        'កម្មវិធីសិក្សាពេញមួយថ្ងៃដែលរួមបញ្ចូលដំណើរអាជីវកម្មពិតរបស់ Vinn ជាមួយឧបករណ៍គណនា លំហាត់ជាក់ស្តែង និងការប្រឹក្សាផ្ទាល់។', // REVIEW
       dayPrefix: 'ថ្ងៃទី', // REVIEW
       ctaBook: 'កក់កៅអីរបស់ខ្ញុំ',
+      timeColumnLabel: 'ម៉ោង', // REVIEW
+      moduleColumnLabel: 'មេរៀនបណ្តុះបណ្តាល', // REVIEW
+      activityColumnLabel: 'សកម្មភាពអនុវត្ត', // REVIEW
       days: {
         day1: {
           theme: 'FOLLOWERS', // REVIEW
@@ -849,6 +1063,48 @@ export const translations: Record<Lang, TranslationDictionary> = {
             'របៀបដែលការចែករំលែករឿងរ៉ាវជាសាធារណៈបង្កើតតម្រូវការដៃគូហ្វ្រង់ឆាយ។', // REVIEW
             'ការកសាងផែនការសកម្មភាពរយៈពេល ៣០ ថ្ងៃបន្ទាប់របស់អ្នក។', // REVIEW
           ],
+        },
+      },
+      agenda: {
+        slot1: {
+          module: 'ដំណើរអាជីវកម្មរបស់គាត់ និងមេរៀនដែលទទួលបាន', // REVIEW
+          activity: 'សិក្ខាកាមកំណត់គោលដៅផ្ទាល់ខ្លួន', // REVIEW
+        },
+        slot2: {
+          module: 'តើការបើកម៉ាតត្រូវការដើមទុនប៉ុន្មាន?', // REVIEW
+          activity: 'ឧបករណ៍គណនាថ្លៃដើមចាប់ផ្តើម', // REVIEW
+        },
+        slot3: {
+          module: 'ការជ្រើសរើសទីតាំង និងតម្រូវការអតិថិជន', // REVIEW
+          activity: 'លំហាត់វាយតម្លៃទីតាំង', // REVIEW
+        },
+        slot4: {
+          module: 'ការជ្រើសរើសផលិតផល និងការទិញបោះដុំ', // REVIEW
+          activity: 'ផែនការស្តុកទំនិញចាប់ផ្តើម', // REVIEW
+        },
+        slot5: {
+          module: 'សម្រាកអាហារថ្ងៃត្រង់', // REVIEW
+          activity: 'ការភ្ជាប់ទំនាក់ទំនង (Networking)', // REVIEW
+        },
+        slot6: {
+          module: 'ប្រាក់ចំណេញម៉ាត លំហូរសាច់ប្រាក់ និងការគ្រប់គ្រងស្តុក', // REVIEW
+          activity: 'គណនាប្រាក់ចំណេញដុល និងចំណុចលក់រួចដើម', // REVIEW
+        },
+        slot7: {
+          module: 'ការសិក្សាករណីអាជីវកម្មម៉ាតពិតប្រាកដ', // REVIEW
+          activity: 'វិភាគការសម្រេចចិត្តហិរញ្ញវត្ថុ និងប្រតិបត្តិការរបស់ហាង', // REVIEW
+        },
+        slot8: {
+          module: 'Live coaching hot seats', // REVIEW
+          activity: 'សិក្ខាកាមដែលបានជ្រើសរើសទទួលមតិកែលម្អផ្ទាល់', // REVIEW
+        },
+        slot9: {
+          module: 'ម៉ាតឯករាជ្យ ទល់នឹង ហ្វ្រង់ឆាយ', // REVIEW
+          activity: 'ប្រៀបធៀបថ្លៃដើម ការគ្រប់គ្រង កាតព្វកិច្ច និងការគាំទ្រ', // REVIEW
+        },
+        slot10: {
+          module: 'ផែនការសកម្មភាពផ្ទាល់ខ្លួន និងសំណួរ-ចម្លើយ', // REVIEW
+          activity: 'កសាងផែនការរៀបចំរយៈពេល ៣០ ថ្ងៃ', // REVIEW
         },
       },
     },
@@ -895,7 +1151,7 @@ export const translations: Record<Lang, TranslationDictionary> = {
           'សិទ្ធិចូលរៀន Masterclass ពេញលេញ', // REVIEW
           'សៀវភៅការងារ / ឯកសារ Vinn Formula', // REVIEW
           'វិញ្ញាបនបត្របញ្ជាក់ការសិក្សា', // REVIEW
-          '[[EXTRA_INCLUDES]]',
+          'តារាង Mart Readiness Scorecard សៀវភៅគណនាថវិកា-ចំណុចរួចដើម គំរូជ្រើសរើសទីតាំង-អ្នកផ្គត់ផ្គង់ និងផែនការ ៣០ ថ្ងៃ', // REVIEW
         ],
         ctaPrefix: 'កក់កៅអី Entry Class', // REVIEW
       },
@@ -1239,12 +1495,82 @@ export const translations: Record<Lang, TranslationDictionary> = {
           description: '如何把个人与品牌粉丝势能转化为加盟商需求，以及下一步如何扩张。', // REVIEW
         },
       },
+      modulesEyebrow: '最新升级课程大纲', // REVIEW
+      modulesHeading: '7 大实战辅导模块', // REVIEW
+      modulesSubtitle:
+        '每个模块均结合 VinMart 真实运营经验、现场实战演练与可带走落地的专业工作表。', // REVIEW
+      durationUnit: '分钟', // REVIEW
+      coreLessonsLabel: '核心内容', // REVIEW
+      activityLabel: '实战演练', // REVIEW
+      deliverableLabel: '交付成果', // REVIEW
+      modules: {
+        mod1: {
+          title: '超市零售生意适合你吗？', // REVIEW
+          coreLessons:
+            '零售商业现实、不同门店模型、顾客需求、流动资金、时间投入及新手常见误区。', // REVIEW
+          activity:
+            '完成 Mart Readiness Scorecard（门店准备度评分表），涵盖资金、选址、客户认知、运营能力与风险承受力。', // REVIEW
+          deliverable: '一份清晰的个人优势与开店准备差距清单。', // REVIEW
+        },
+        mod2: {
+          title: '开一家超市真实需要多少钱？', // REVIEW
+          coreLessons:
+            '房租押金、装修、货架、冷链设备、POS 收银系统、首批备货、人工、水电、备用金、毛利率与盈亏平衡点。', // REVIEW
+          activity:
+            '根据示范创业情景搭建开店预算，导师现场指出容易被忽略的隐性成本。', // REVIEW
+          deliverable: '开店预算表与盈亏平衡核算表。', // REVIEW
+          note: '测算数据基于 VinMart 真实经营经验验证，而非空泛的估算成本。', // REVIEW
+        },
+        mod3: {
+          title: '选址决定门店成败', // REVIEW
+          coreLessons:
+            '周边居住密度、步行人流、停车条件、竞争对手、消费水平、交通便利度、门头曝光度与租金承受力。', // REVIEW
+          activity:
+            '对比并评分两个候选门店点位，阐述决策依据并权衡利弊。', // REVIEW
+          deliverable: '选址评估评分表及实地考察核查任务清单。', // REVIEW
+        },
+        mod4: {
+          title: '选品、供应商与库存管理', // REVIEW
+          coreLessons:
+            '核心商品品类、供应商稳定性、采购成本、库存周转、效期管理、损耗控制与补货决策。', // REVIEW
+          activity:
+            '使用模拟采购预算与商品目录进行陈列采购演练，决定首批进货清单并说明原因。', // REVIEW
+          deliverable: '首批选品组合表与供应商对比工作表。', // REVIEW
+        },
+        mod5: {
+          title: '现场门店商业诊断席（Hot Seats）', // REVIEW
+          coreLessons: '源自真实学员案例的实战商业决策。', // REVIEW
+          activity:
+            '现场抽取 3 位学员各进行 20 分钟一对一诊断辅导，其余学员同步记录方法并应用到自己的商业计划。', // REVIEW
+          deliverable: '个人行动承诺与全班共享实战经验清单。', // REVIEW
+        },
+        mod6: {
+          title: '独立开店 vs 品牌加盟', // REVIEW
+          coreLessons:
+            '所有权归属、启动成本、经营自由度、供应链安排、品牌支持、持续费用、合同义务与风险。', // REVIEW
+          activity:
+            '结合自身资金、能力与偏好，对两种模式进行横向决策对比分析。', // REVIEW
+          deliverable: '一份标注尚需核实关键问题的决策矩阵表。', // REVIEW
+          note: '课程中将明确区分 VinMart 经核实的正式加盟条款与教学示范案例。', // REVIEW
+        },
+        mod7: {
+          title: '你的首个 30 天开店行动计划', // REVIEW
+          coreLessons: '优先级排序、市场调研、尽职调查与理性商业决策。', // REVIEW
+          activity: '写下接下来的 5 项关键行动、设定完成期限并明确所需支持。', // REVIEW
+          deliverable: '一份可执行落地的 30 天筹备路线图。', // REVIEW
+        },
+      },
     },
     schedule: {
-      eyebrow: '多日课程结构', // REVIEW
+      eyebrow: '全天实战日程 · 09:00–17:00', // REVIEW
       heading: 'Masterclass 课程日程', // REVIEW
+      subtitle:
+        '紧凑充实的全天线下日程，将 Vinn 的真实创业经验与成本测算、选址演练及现场辅导深度结合。', // REVIEW
       dayPrefix: '第', // REVIEW
       ctaBook: '立即预留席位',
+      timeColumnLabel: '时间', // REVIEW
+      moduleColumnLabel: '培训模块', // REVIEW
+      activityColumnLabel: '实战演练活动', // REVIEW
       days: {
         day1: {
           theme: 'FOLLOWERS', // REVIEW
@@ -1272,6 +1598,48 @@ export const translations: Record<Lang, TranslationDictionary> = {
             '如何通过公开内容叙事持续吸引优质加盟合作方。', // REVIEW
             '制定结业后可执行落地的未来 30 天行动计划。', // REVIEW
           ],
+        },
+      },
+      agenda: {
+        slot1: {
+          module: 'Vinn 的创业历程与核心经验总结', // REVIEW
+          activity: '学员明确自身创业目标', // REVIEW
+        },
+        slot2: {
+          module: '开一家超市门店需要多少资金？', // REVIEW
+          activity: '开店成本计算器演练', // REVIEW
+        },
+        slot3: {
+          module: '门店选址评估与周边客流需求', // REVIEW
+          activity: '选址评分实战练习', // REVIEW
+        },
+        slot4: {
+          module: '选品策略与批发供应链采购', // REVIEW
+          activity: '制定首批库存备货计划', // REVIEW
+        },
+        slot5: {
+          module: '午餐休息', // REVIEW
+          activity: '自由交流与人脉拓展', // REVIEW
+        },
+        slot6: {
+          module: '门店利润、现金流与库存管理', // REVIEW
+          activity: '计算毛利率与盈亏平衡销售额', // REVIEW
+        },
+        slot7: {
+          module: '真实超市商业案例拆解', // REVIEW
+          activity: '分析单店财务与运营关键决策', // REVIEW
+        },
+        slot8: {
+          module: '现场辅导诊断席（Hot Seats）', // REVIEW
+          activity: '获选学员接受直接反馈指导', // REVIEW
+        },
+        slot9: {
+          module: '独立门店 vs 加盟模式', // REVIEW
+          activity: '对比成本、控制权、义务与支持体系', // REVIEW
+        },
+        slot10: {
+          module: '个人行动计划与现场答疑', // REVIEW
+          activity: '制定 30 天开店筹备计划', // REVIEW
         },
       },
     },
@@ -1317,7 +1685,7 @@ export const translations: Record<Lang, TranslationDictionary> = {
           '全程 Masterclass 线下课程席位', // REVIEW
           'Vinn Formula 实战手册 / 讲义', // REVIEW
           '结业证书', // REVIEW
-          '[[EXTRA_INCLUDES]]',
+          '门店准备度评分表、开店预算与盈亏平衡工作表、选址与供应商模板及 30 天筹备路线图', // REVIEW
         ],
         ctaPrefix: '预留基础班席位', // REVIEW
       },
