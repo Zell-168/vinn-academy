@@ -1,0 +1,6 @@
+{
+  "name": "VINN x KLTURE.ACADEMY — From Followers to Franchise",
+  "description": "Official registration website for the VINN x KLTURE.ACADEMY multi-day in-person masterclass: turning followers into customers, a first mart, and a franchise.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
